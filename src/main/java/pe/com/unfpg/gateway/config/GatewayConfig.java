@@ -486,8 +486,19 @@ public class GatewayConfig {
 						.before(uri("http://localhost:9093")).before(setPath("/unfpg/api/usuario/{segment}")).build())
 
 				// usuariorol
+				//.and(route("idenyseg-usuariorol").route(path("/api/idenyseg/usuariorol"), http())
+				//		.before(uri("http://localhost:9093")).before(setPath("/unfpg/api/usuariorol")).build())
+				//.and(route("idenyseg-usuariorol-pk").route(path("/api/idenyseg/usuariorol/{id1}/{id2}"), http())
+				//		.before(uri("http://localhost:9093")).before(setPath("/unfpg/api/usuariorol/{id1}/{id2}"))
+				//		.build())
+				
+				// usuariorol
+
 				.and(route("idenyseg-usuariorol").route(path("/api/idenyseg/usuariorol"), http())
 						.before(uri("http://localhost:9093")).before(setPath("/unfpg/api/usuariorol")).build())
+				.and(route("idenyseg-usuariorol-path").route(path("/api/idenyseg/usuariorol/{segment}"), http())
+						.before(uri("http://localhost:9093")).before(setPath("/unfpg/api/usuariorol/{segment}"))
+						.build())
 				.and(route("idenyseg-usuariorol-pk").route(path("/api/idenyseg/usuariorol/{id1}/{id2}"), http())
 						.before(uri("http://localhost:9093")).before(setPath("/unfpg/api/usuariorol/{id1}/{id2}"))
 						.build())
@@ -640,4 +651,5 @@ public class GatewayConfig {
 
 	}
 }
+
 
